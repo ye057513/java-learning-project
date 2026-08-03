@@ -1,0 +1,19 @@
+// ========== 任务11：异常处理 ==========
+
+// 1. try-catch-finally：数组取值
+// TODO: 写一个方法 getElement(int[] arr, int index)，返回 arr[index]
+//   在 main 中调用，故意传超范围索引，用 try-catch-finally 包围
+//   catch 中 print "索引越界"，finally 中 print "执行完毕"
+
+// 2. throws + 除法
+// TODO: 写一个方法 divide(int a, int b) throws ArithmeticException
+//   方法内不做 try-catch，只负责抛出。main 里调用时 catch
+
+// 3. 自定义异常 ScoreException
+// TODO: 写一个方法 checkScore(int score) throws ScoreException
+//   如果 score < 0 或 score > 100，throw new ScoreException("...")
+//   main 里分别传 85 和 150 验证
+
+// 4. try-with-resources
+// TODO: 在项目根目录 E:\learning 下创建一个 test.txt，写几行内容
+//   用 try (BufferedReader br = ...) { ... } 读取并打印每一行
