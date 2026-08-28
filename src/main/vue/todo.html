@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue 3 待办</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <h2>待办事项</h2>
+        <input v-model="inputText" @keyup.enter="addTodo" placeholder="请输入待办事项">
+        <button @click="addTodo">添加</button>
+        <ul>
+            <li v-for="(todo,index) in todos" :key="index"
+             :class="{'done':todo.done}"
+             @click="todo.done = !todo.done">
+                {{ todo.text }}
+                <button @click.stop="removeTodo(index)">删除</button>
+            </li>
+        </ul>
+        <p>共{{ total }}条待办事项，{{ undone }}条未完成事项</p>
+    </div>
+<script>
+    const { createApp, ref , computed} = Vue
+    createApp({
+        setup() {
+            const inputText = ref('')
+            const todos=ref([
+                {text:'学Java',done:true},
+                {text:'学Spring',done:false},
+            ])
+            const addTodo=()=>{
+                const text=inputText.value.trim()
+                if(text!==''){
+                    todos.value.push({text:text,done:false})
+                    inputText.value=''
+                }
+            }
+            const removeTodo=(index)=>{
+                todos.value.splice(index,1)
+            }
+            const total=computed(()=>todos.value.length)
+            const undone = computed(() => todos.value.filter(item => !item.done).length)
+            return{
+                inputText,
+                todos,
+                addTodo,
+                removeTodo,
+                total,
+                undone
+            }
+        }
+    }).mount('#app')
+</script>
+<style>
+    .done {
+        text-decoration: line-through;
+        color:gray;}
+    </style>
+</body>
+</html>

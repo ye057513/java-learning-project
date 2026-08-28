@@ -36,3 +36,21 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### 补全：完整排除 IDEA 目录 ###
+.idea/
+
+### 临时/数据/日志文件 ###
+*.dat
+*.class
+logs/
+*.log
+
+### 本地/部署配置（含数据库密码，不入库） ###
+application-docker.yml
+docker-compose*.yml
+init.sql
+
+### 备份文件（时间戳副本） ###
+Dockerfile_*
+nginx_*.conf
